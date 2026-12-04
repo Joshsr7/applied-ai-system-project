@@ -1,0 +1,10 @@
+2026-11-30 02:21:44,793 INFO startup songs=20 training_examples=96
+2026-11-30 02:21:44,795 INFO request='hype hip hop for the gym' status=ok vibe=intense confidence=0.68 top=Concrete Crown warnings=[]
+2026-11-30 02:21:45,918 INFO startup songs=20 training_examples=96
+2026-11-30 02:21:45,920 INFO request='something calm for studying' status=ok vibe=chill confidence=0.44 top=Spacewalk Thoughts warnings=[]
+2026-11-30 02:21:46,967 INFO startup songs=20 training_examples=96
+2026-11-30 02:21:46,969 INFO request='romantic r&b for date night' status=ok vibe=romantic confidence=0.79 top=Velvet Hours warnings=['Only 2 of 5 songs fit the romantic vibe. The catalog is thin here.']
+2026-11-30 02:21:47,976 INFO startup songs=20 training_examples=96
+2026-11-30 02:21:47,979 INFO request='sad acoustic songs for a rainy night' status=clarify vibe=sad confidence=0.39 top=None warnings=None
+2026-11-30 02:21:49,177 INFO startup songs=20 training_examples=96
+2026-11-30 02:21:49,179 INFO request='what is the capital of france' status=refused vibe=sad confidence=0.25 top=None warnings=None
