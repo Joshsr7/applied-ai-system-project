@@ -1,0 +1,23 @@
+flowchart TD
+    U[User types a request<br/>in plain English] --> G1{Input guardrail<br/>empty or too long?}
+    G1 -- yes --> E[Error message]
+    G1 -- no --> M[VibeModel<br/>TF IDF + logistic regression<br/>trained on vibe_training.csv]
+    M --> C[Vibe + confidence score]
+    U --> P[Parser<br/>genre aliases, energy and acoustic hints]
+    C --> G2{Scope and confidence guardrail}
+    P --> G2
+    G2 -- not about music --> R[Refuse, do not guess]
+    G2 -- confidence below 0.40 --> Q[Ask a clarifying question]
+    G2 -- confident --> PR[Build taste profile]
+    PR --> RET[Retriever and ranker<br/>score_song on every song in songs.csv]
+    DB[(data/songs.csv<br/>20 songs)] --> RET
+    RET --> SC[Self check<br/>how many songs fit the vibe,<br/>match strength, warnings]
+    SC --> OUT[Top 5 songs with reasons<br/>and warnings]
+    E --> LOG[(logs/vibefinder.log)]
+    R --> LOG
+    Q --> LOG
+    OUT --> LOG
+    T[pytest suite, 24 tests] -.checks.-> M
+    T -.checks.-> RET
+    EV[src.evaluate<br/>30 held out requests + guardrail cases] -.measures.-> G2
+    H[Human review of<br/>eval_report.md] -.reviews.-> EV
