@@ -10,6 +10,16 @@ WEIGHTS = {
     "acoustic": 0.5,  # scaled by acousticness, only if the user set likes_acoustic
 }
 
+# Moods in the catalog grouped into the six vibes the AI model predicts.
+VIBE_MOODS = {
+    "chill": {"chill", "relaxed", "peaceful"},
+    "happy": {"happy"},
+    "intense": {"intense", "energetic", "angry", "confident"},
+    "sad": {"sad", "melancholy", "nostalgic"},
+    "focused": {"focused", "chill"},
+    "romantic": {"romantic", "moody"},
+}
+
 # Phase 4 experiment: double energy, halve genre.
 EXPERIMENT_WEIGHTS = {**WEIGHTS, "genre": 1.0, "energy": 3.0}
 
@@ -92,13 +102,22 @@ def score_song(user_prefs: Dict, song: Dict,
     score = 0.0
     reasons = []
 
-    if song["genre"].lower() == str(user_prefs.get("genre", "")).lower():
+    song_genre = song["genre"].lower()
+    wanted_genre = str(user_prefs.get("genre") or "").lower()
+    if wanted_genre and song_genre == wanted_genre:
         score += w["genre"]
         reasons.append(f"genre match (+{w['genre']:.1f})")
+    elif wanted_genre and set(wanted_genre.split()) & set(song_genre.split()):
+        score += w["genre"] / 2
+        reasons.append(f"related genre {song_genre} (+{w['genre'] / 2:.1f})")
 
-    if song["mood"].lower() == str(user_prefs.get("mood", "")).lower():
+    song_mood = song["mood"].lower()
+    if song_mood == str(user_prefs.get("mood") or "").lower():
         score += w["mood"]
         reasons.append(f"mood match (+{w['mood']:.1f})")
+    elif song_mood in VIBE_MOODS.get(user_prefs.get("vibe"), set()):
+        score += w["mood"] / 2
+        reasons.append(f"{song_mood} fits the {user_prefs['vibe']} vibe (+{w['mood'] / 2:.1f})")
 
     if "energy" in user_prefs:
         gap = abs(song["energy"] - user_prefs["energy"])
